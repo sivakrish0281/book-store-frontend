@@ -95,7 +95,7 @@ function Login() {
             type="email"
             placeholder="Enter your email"
             required
-            maxLength={50}
+            maxLength={35}
             register={register}
             error={errors.email}
           />
@@ -106,7 +106,7 @@ function Login() {
             placeholder="Enter your password"
             required
             register={register}
-            maxLength={25}
+            maxLength={35}
             error={errors.password}
           />
           <button type="submit" disabled={loading} className="bg-gray-700 text-amber-50 p-2 w-full">{loading ? "Logging in..." : "Login"}</button>

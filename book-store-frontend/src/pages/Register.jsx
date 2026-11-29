@@ -96,7 +96,7 @@ function Register() {
               placeholder="Enter your Name"
               required
               register={register}
-              maxLength={25}
+              maxLength={35}
               error={errors.name}
             />
             <Input
@@ -105,7 +105,7 @@ function Register() {
               type="email"
               placeholder="Enter your email"
               required
-              maxLength={50}
+              maxLength={35}
               register={register}
               error={errors.email}
             />
@@ -116,7 +116,7 @@ function Register() {
               placeholder="Enter your password"
               required
               register={register}
-              maxLength={25}
+              maxLength={35}
               error={errors.password}
             />
             <div className="flex justify-end gap-3">
