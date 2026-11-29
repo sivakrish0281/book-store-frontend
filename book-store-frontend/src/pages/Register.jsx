@@ -5,15 +5,15 @@ import { Link } from "react-router";
 import { useNavigate } from "react-router";
 import { userRegisterSchema } from '../validation/user';
 import axiosInstances from "../service/axios";
+import { useState } from "react";
 
 function Register() {
   const navigate = useNavigate();
-
     const {
       register,
       handleSubmit,
       reset,
-      formState: { errors, isSubmitting },
+      formState: { errors },
     } = useForm({
       resolver: zodResolver(userRegisterSchema),
       mode: "onBlur",
@@ -24,18 +24,53 @@ function Register() {
       }
     });
 
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
+
     const onSubmit = async (data) => {
     try {
+      setLoading(true);
       const response = await axiosInstances.post("/auth/signin", data);
       console.log(response.data);
       alert("Registerd successfully, so redirecting to Login!");
       reset();
       navigate("/");
     } catch (error) {
-      console.error(
-        "Register failed:",
-        error.response?.data || error.message
-      );
+      if (error.response) {
+          const status = error.response.status;
+          switch (status) {
+            case 400:
+              setError("Bad Request");
+              break;
+
+            case 401:
+              setError("Unauthorized. Please signup.");
+              break;
+
+            case 403:
+              setError("Access Denied");
+              break;
+
+            case 404:
+              setError("Resource Not Found");
+              break;
+
+            case 500:
+              setError("Internal Server Error");
+              break;
+
+            default:
+              setError("Something went wrong");
+          }
+
+        } else if (error.request) {
+          setError("Server is not responding");
+        } else {
+          setError(error.message);
+        }
+    }
+    finally {
+      setLoading(false);
     }
     
   }
@@ -86,16 +121,16 @@ function Register() {
             />
             <div className="flex justify-end gap-3">
               <button type="button" onClick={() => reset()} className="bg-gray-600 text-white px-4 py-2 rounded">Reset</button>
-              <button type="submit" disabled={isSubmitting} className="bg-gray-600 text-white px-4 py-2 rounded"> {isSubmitting ? 'Submitting...' : 'Submit'} </button>
+              <button type="submit" disabled={loading} className="bg-gray-600 text-white px-4 py-2 rounded"> {loading ? 'Submitting...' : 'Submit'} </button>
             </div>
           </form>
           <Link to={-1} className="text-sm text-gray-600 mt-6">Back</Link>
 
         <p className="text-center text-sm text-gray-600 mt-6">
           Don't have an account?
-          <Link to="/login" className="underline">Sign up</Link>
+          <Link to="/login" className="underline">Login</Link>
         </p>
-
+        {error && <p className="text-red-600">{error}</p>}
       </div>
     </div>
   );

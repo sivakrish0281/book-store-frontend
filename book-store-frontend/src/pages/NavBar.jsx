@@ -14,6 +14,8 @@ export default function Navbar() {
     }`;
 
   function handleLogout() {
+    sessionStorage.removeItem("accessToken");
+    console.log('accessToken', sessionStorage.getItem("accessToken"));
     logout();
     navigate("/login", { replace: true });
   }

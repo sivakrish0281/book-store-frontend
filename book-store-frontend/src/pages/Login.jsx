@@ -36,11 +36,41 @@ function Login() {
         { replace: true }
       );
       } catch (error) {
-          const message = error.response?.data?.message || "Something went wrong. Please try again.";
-          setError(message);
-        } finally {
-            setLoading(false);
+        if (error.response) {
+          const status = error.response.status;
+          switch (status) {
+            case 400:
+              setError("Bad Request");
+              break;
+
+            case 401:
+              setError("Unauthorized. Please signup.");
+              break;
+
+            case 403:
+              setError("Access Denied");
+              break;
+
+            case 404:
+              setError("Resource Not Found");
+              break;
+
+            case 500:
+              setError("Internal Server Error");
+              break;
+
+            default:
+              setError("Something went wrong");
+          }
+
+        } else if (error.request) {
+          setError("Server is not responding");
+        } else {
+          setError(error.message);
         }
+      } finally {
+          setLoading(false);
+      }
   }
 
   return (
@@ -86,7 +116,7 @@ function Login() {
           Don't have an account?
           <Link to="/signin" className="underline">Sign up</Link>
         </p>
-        {error && <p className="text-danger">{error}</p>}
+        {error && <p className="text-red-600">{error}</p>}
       </div>
     </div>
   );

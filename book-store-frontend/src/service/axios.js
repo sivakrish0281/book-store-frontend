@@ -1,4 +1,5 @@
 import axios from "axios";
+import { useState } from "react";
 
 const API_BASE_NAME = "api";
 
@@ -30,11 +31,7 @@ axiosInstance.interceptors.response.use(
     return response;
   },
   (error) => {
-
-    console.log('error :', error);
-
     if (error.response) {
-
       const status = error.response.status;
 
       switch (status) {
@@ -67,7 +64,6 @@ axiosInstance.interceptors.response.use(
     } else {
       console.error(error.message);
     }
-
     return Promise.reject(error);
   }
 );
