@@ -15,9 +15,8 @@ function Login() {
   const location = useLocation();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [apiError, setApiError] = useState("");
 
-  const {register, handleSubmit, formState: {errors, isSubmitting}} = useForm({
+  const {register, handleSubmit, formState: {errors}} = useForm({
     resolver: zodResolver(userLoginSchema),
     defaultValues: {
       email: "",
@@ -29,7 +28,6 @@ function Login() {
       try {
         setLoading(true);
         const response = await loginApi(requestData);
-        console.log('loginApid',response.data);
         sessionStorage.setItem("accessToken", response.data.accessToken);
         await login(response.data.accessToken);
         alert("Login successfully, so redirecting to store!");
